@@ -1,126 +1,111 @@
-# Sample AEM project template
 
-This is a project template for AEM-based applications. It is intended as a best-practice set of examples as well as a potential starting point to develop your own functionality.
+# 🌦️ AEM Smart Weather Component
 
-## Modules
+![AEM Version](https://img.shields.io/badge/AEM-6.5%20%7C%20Cloud-blue?style=for-the-badge&logo=adobe) ![Java](https://img.shields.io/badge/Java-11-orange?style=for-the-badge&logo=java) ![Build](https://img.shields.io/badge/Build-Maven-red?style=for-the-badge&logo=apachemaven) ![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)
 
-The main parts of the template are:
+A premium, enterprise-grade **Adobe Experience Manager (AEM)** component designed to deliver real-time weather updates. Built with a robust backend architecture and a modern **Glassmorphism UI**, this component demonstrates secure API integration and modular design principles.
 
-* core: Java bundle containing all core functionality like OSGi services, listeners or schedulers, as well as component-related Java code such as servlets or request filters.
-* it.tests: Java based integration tests
-* ui.apps: contains the /apps (and /etc) parts of the project, ie JS&CSS clientlibs, components, and templates
-* ui.content: contains sample content using the components from the ui.apps
-* ui.config: contains runmode specific OSGi configs for the project
-* ui.frontend: an optional dedicated front-end build mechanism (Angular, React or general Webpack project)
-* ui.tests: Selenium based UI tests
-* all: a single content package that embeds all of the compiled modules (bundles and content packages) including any vendor dependencies
-* analyse: this module runs analysis on the project which provides additional validation for deploying into AEMaaCS
+---
 
-## How to build
+## 📸 Interface Preview
 
-To build all the modules run in the project root directory the following command with Maven 3:
+![Dashboard UI] 
+<img width="1334" height="570" alt="image" src="https://github.com/user-attachments/assets/2e71796d-7706-4f10-8580-4fd9cdceb9b6" />
+*(A live preview of the Glassmorphism UI displaying real-time weather data)*
 
-    mvn clean install
 
-To build all the modules and deploy the `all` package to a local instance of AEM, run in the project root directory the following command:
+## 📸  API Config Preview
 
-    mvn clean install -PautoInstallSinglePackage
+<img width="1229" height="253" alt="image" src="https://github.com/user-attachments/assets/66d41e59-d481-47b7-abe0-891136b1a62a" />
+---
 
-Or to deploy it to a publish instance, run
+## ✨ Key Features
 
-    mvn clean install -PautoInstallSinglePackagePublish
+### 🎨 User Experience (UI/UX)
+* **Glassmorphism Design:** Features a translucent, frosted-glass effect with dynamic backdrop blurring.
+* **Smart Adaptability:** layout that adapts seamlessly to any AEM Grid or Layout Container.
+* **Dynamic Visuals:** Renders 3D animated weather icons based on live atmospheric conditions (e.g., Mist, Rain, Clear Sky).
+* **ClientLib Optimization:** Utilizes AEM ClientLibraries for efficient resource loading and caching.
 
-Or alternatively
+### ⚙️ Technical Highlights
+* **Secure Backend Proxy:** Implements a custom **Sling Servlet** to act as a proxy, ensuring the OpenWeatherMap API key is never exposed to the client-side browser.
+* **OSGi Configuration (R6):** API endpoints and keys are managed via **OCD (Object Class Definition)**, allowing runtime configuration updates without code deployment.
+* **Sling Models:** Leverages Sling Models for strictly-typed backend logic and component property injection.
+* **Error Handling:** robust exception handling for invalid city inputs or API timeouts.
 
-    mvn clean install -PautoInstallSinglePackage -Daem.port=4503
+---
 
-Or to deploy only the bundle to the author, run
+## 🛠️ Technical Architecture
 
-    mvn clean install -PautoInstallBundle
+The component follows a strict **MVC (Model-View-Controller)** pattern:
 
-Or to deploy only a single content package, run in the sub-module directory (i.e `ui.apps`)
+1.  **View (HTL):** Renders the UI and triggers an AJAX call via a dedicated ClientLibrary.
+2.  **Controller (Servlet):** The `WeatherServlet` intercepts the request, validating the input.
+3.  **Service Layer:** The `WeatherServiceImpl` communicates with the OpenWeatherMap API using `HttpClient`.
+4.  **Configuration:** The API Key is injected via `@Activate` from the OSGi Configuration.
 
+---
+
+## 💻 Technology Stack
+
+| Component | Technology Used |
+| :--- | :--- |
+| **Platform** | Adobe Experience Manager (AEM) 6.5 / Cloud Service |
+| **Language** | Java 11 (OSGi R6 Annotations) |
+| **Framework** | Apache Sling, JCR, Sling Models |
+| **Frontend** | HTL (Sightly), CSS3 (Glassmorphism), jQuery |
+| **Build Tool** | Apache Maven 3.3.9+ |
+| **External API** | OpenWeatherMap REST API |
+
+---
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+* AEM Local Instance (Author/Publish) running on port `4502`.
+* Apache Maven installed globally.
+
+### Deployment Steps
+1.  **Clone the Repository:**
+    ```bash
+    git clone [https://github.com/yusuf-dev31/aem-global-weather-widget.git](https://github.com/yusuf-dev31/aem-global-weather-widget.git)
+    ```
+
+2.  **Build and Install:**
+    Navigate to the project root directory and run:
+    ```bash
     mvn clean install -PautoInstallPackage
+    ```
 
-## Testing
+3.  **Verify Deployment:**
+    * Check the bundle status: `http://localhost:4502/system/console/bundles`
+    * Ensure `com.alviglobal.core` is in **Active** state.
 
-There are three levels of testing contained in the project:
+---
 
-### Unit tests
+## 📝 Configuration Guide (Crucial)
 
-This show-cases classic unit testing of the code contained in the bundle. To
-test, execute:
+To enable live data fetching, you must configure the backend service:
 
-    mvn clean test
+1.  Navigate to the **AEM Web Console (ConfigMgr)**:  
+    `http://localhost:4502/system/console/configMgr`
+2.  Search for **"Alvi Global - Weather Service Configuration"**.
+3.  Enter your valid **OpenWeatherMap API Key**.
+4.  Click **Save**.
 
-### Integration tests
+> **Security Note:** The API Key is **not** included in this repository. Please generate your own free key from [OpenWeatherMap](https://openweathermap.org/api).
 
-This allows running integration tests that exercise the capabilities of AEM via
-HTTP calls to its API. To run the integration tests, run:
+---
 
-    mvn clean verify -Plocal
+## 🤝 Connect with Me
 
-Test classes must be saved in the `src/main/java` directory (or any of its
-subdirectories), and must be contained in files matching the pattern `*IT.java`.
+**Yusuf Nihal** <br> *2x Adobe Certified AEM Developer <br> (Sites Expert & Assets Professional) <br> Azure AI & AWS CP Certified | Java | MERN STACK*
 
-The configuration provides sensible defaults for a typical local installation of
-AEM. If you want to point the integration tests to different AEM author and
-publish instances, you can use the following system properties via Maven's `-D`
-flag.
+* 📧 **Email:** [Nihaalkhan5@gmail.com](mailto:Nihaalkhan5@gmail.com)
+* 🔗 **Linkedin:** [Connect on LinkedIn](https://www.linkedin.com/in/yusufnihal31/)
 
-| Property | Description | Default value |
-| --- | --- | --- |
-| `it.author.url` | URL of the author instance | `http://localhost:4502` |
-| `it.author.user` | Admin user for the author instance | `admin` |
-| `it.author.password` | Password of the admin user for the author instance | `admin` |
-| `it.publish.url` | URL of the publish instance | `http://localhost:4503` |
-| `it.publish.user` | Admin user for the publish instance | `admin` |
-| `it.publish.password` | Password of the admin user for the publish instance | `admin` |
+---
 
-The integration tests in this archetype use the [AEM Testing
-Clients](https://github.com/adobe/aem-testing-clients) and showcase some
-recommended [best
-practices](https://github.com/adobe/aem-testing-clients/wiki/Best-practices) to
-be put in use when writing integration tests for AEM.
+---
+*If you find this project useful, please consider giving it a ⭐ on GitHub!*
 
-## Static Analysis
-
-The `analyse` module performs static analysis on the project for deploying into AEMaaCS. It is automatically
-run when executing
-
-    mvn clean install
-
-from the project root directory. Additional information about this analysis and how to further configure it
-can be found here https://github.com/adobe/aemanalyser-maven-plugin
-
-### UI tests
-
-They will test the UI layer of your AEM application using Selenium technology. 
-
-To run them locally:
-
-    mvn clean verify -Pui-tests-local-execution
-
-This default command requires:
-* an AEM author instance available at http://localhost:4502 (with the whole project built and deployed on it, see `How to build` section above)
-* Chrome browser installed at default location
-
-Check README file in `ui.tests` module for more details.
-
-## ClientLibs
-
-The frontend module is made available using an [AEM ClientLib](https://helpx.adobe.com/experience-manager/6-5/sites/developing/using/clientlibs.html). When executing the NPM build script, the app is built and the [`aem-clientlib-generator`](https://github.com/wcm-io-frontend/aem-clientlib-generator) package takes the resulting build output and transforms it into such a ClientLib.
-
-A ClientLib will consist of the following files and directories:
-
-- `css/`: CSS files which can be requested in the HTML
-- `css.txt` (tells AEM the order and names of files in `css/` so they can be merged)
-- `js/`: JavaScript files which can be requested in the HTML
-- `js.txt` (tells AEM the order and names of files in `js/` so they can be merged
-- `resources/`: Source maps, non-entrypoint code chunks (resulting from code splitting), static assets (e.g. icons), etc.
-
-## Maven settings
-
-The project comes with the auto-public repository configured. To setup the repository in your Maven settings, refer to:
-
-    http://helpx.adobe.com/experience-manager/kb/SetUpTheAdobeMavenRepository.html
