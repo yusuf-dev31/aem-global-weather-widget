@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/alviglobal",
+        "create path (nt:unstructured) /content/dam/alviglobal/jcr:content",
+        "set properties on /content/dam/alviglobal/jcr:content\n  set cq:conf{String} to /conf/alviglobal\n  set jcr:title{String} to \"Alvi Global Weather\"\nend"
+    ]
+}

@@ -1,0 +1,31 @@
+# Maven build folders
+target/
+*.jar
+*.war
+*.zip
+
+
+# UI Tests 
+ui.tests/test-module/node/
+ui.tests/test-module/node_modules/
+ui.tests/test-module/assets/
+ui.tests/test-module/screenshots/
+
+
+# IntelliJ / IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+# AEM specific files 
+bin/
+derivedData/
+
+
+# Node modules
+node_modules/
+ui.frontend/node/
+ui.frontend/node_modules/

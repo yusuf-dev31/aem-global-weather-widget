@@ -1,0 +1,83 @@
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<div data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.all @ categories='alviglobal.components.weather'}"></div>
+
+<div data-sly-use.weather="com.alviglobal.core.models.WeatherModel"
+     class="alvi-dashboard-wrapper">
+
+    <div class="dashboard-bg"></div>
+
+    <div class="weather-initial-data" style="display:none;">${weather.weatherJson @ context='unsafe'}</div>
+
+    <div class="weather-dashboard glass-panel">
+
+        <div class="dashboard-sidebar">
+
+            <div class="search-section">
+                <div class="input-group">
+                    <select class="public-country-select">
+                        <option value="" selected>🌍 Global</option>
+                        <option value="IN">🇮🇳 India</option>
+                        <option value="US">🇺🇸 USA</option>
+                        <option value="GB">🇬🇧 UK</option>
+                        <option value="CA">🇨🇦 Canada</option>
+                        <option value="AE">🇦🇪 UAE</option>
+                        <option value="SA">🇸🇦 Saudi Arabia</option>
+                        <option value="AU">🇦🇺 Australia</option>
+                        <option value="DE">🇩🇪 Germany</option>
+                        <option value="FR">🇫🇷 France</option>
+                        <option value="JP">🇯🇵 Japan</option>
+                        <option value="RU">🇷🇺 Russia</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="text" class="public-city-input" placeholder="Search City..." />
+                    <button class="search-btn"><i class="ri-search-line"></i></button>
+                </div>
+            </div>
+
+            <div class="main-info">
+                <div class="location-badge">
+                    <i class="ri-map-pin-2-fill"></i>
+                    <span class="city-display">${weather.city}</span>
+                </div>
+
+                <img class="main-icon" src="" alt="Weather Icon" />
+                <h1 class="main-temp">--°</h1>
+
+                <div class="time-display">--:--</div>
+
+                <p class="main-desc">Loading...</p>
+                <div class="date-display">Today</div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <h3 class="section-title">Today's Highlights</h3>
+            <div class="highlights-grid">
+
+                <div class="hl-card wind-card">
+                    <div class="hl-head"><span>Wind</span><i class="ri-windy-line"></i></div>
+                    <div class="hl-val"><span class="val-wind">--</span> <small>m/s</small></div>
+                </div>
+
+                <div class="hl-card humidity-card">
+                    <div class="hl-head"><span>Humidity</span><i class="ri-drop-line"></i></div>
+                    <div class="hl-val"><span class="val-humidity">--</span> <small>%</small></div>
+                </div>
+
+                <div class="hl-card vis-card">
+                    <div class="hl-head"><span>Visibility</span><i class="ri-eye-line"></i></div>
+                    <div class="hl-val"><span class="val-visibility">--</span> <small>km</small></div>
+                </div>
+
+                <div class="hl-card pressure-card">
+                    <div class="hl-head"><span>Pressure</span><i class="ri-speed-mini-line"></i></div>
+                    <div class="hl-val"><span class="val-pressure">--</span> <small>hPa</small></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
